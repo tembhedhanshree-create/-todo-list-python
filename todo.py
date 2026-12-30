@@ -27,5 +27,6 @@ def delete_task():
 
 Button(root, text="Add Task", command=add_task).pack(pady=5)
 Button(root, text="Delete Task", command=delete_task).pack(pady=5)
+Label(root, text="Thank You").pack(pady=10)
 
 root.mainloop()
