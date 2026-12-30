@@ -1,33 +1,31 @@
-# To Do List Project
-tasks = []
+from tkinter import *
 
-while True:
-    print("\n--- TO DO LIST ---")
-    print("1. Add Task")
-    print("2. View Task")
-    print("3. Delete Task")
-    print("4. Exit")
+root = Tk()
+root.title("To Do List")
+root.geometry("300x400")
 
-    ch = int(input("Enter choice: "))
+Label(root, text="Name: Dhanshree Tembhe").pack()
+Label(root, text="Roll No: 26").pack()
+Label(root, text="TO DO LIST", font=("Arial", 16, "bold")).pack()
 
-    if ch == 1:
-        t = input("Enter task: ")
-        tasks.append(t)
-        print("Task added")
+entry = Entry(root, width=25)
+entry.pack(pady=10)
 
-    elif ch == 2:
-        print("Your Tasks:")
-        for i in range(len(tasks)):
-            print(i+1, tasks[i])
+listbox = Listbox(root, width=30, height=10)
+listbox.pack()
 
-    elif ch == 3:
-        n = int(input("Enter number to delete: "))
-        tasks.pop(n-1)
-        print("Task deleted")
+def add_task():
+    t = entry.get()
+    if t != "":
+        listbox.insert(END, t)
+        entry.delete(0, END)
 
-    elif ch == 4:
-        print("Thank you")
-        break
+def delete_task():
+    s = listbox.curselection()
+    if s:
+        listbox.delete(s[0])
 
-    else:
-        print("Wrong choice")
+Button(root, text="Add Task", command=add_task).pack(pady=5)
+Button(root, text="Delete Task", command=delete_task).pack(pady=5)
+
+root.mainloop()
